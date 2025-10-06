@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="TOP_CENTER" prefHeight="541.0" prefWidth="1069.0" spacing="20"
+      styleClass="fondo" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cartas.cartasinterfaz.HelloController">
+
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <children>
+        <Pane prefHeight="271.0" prefWidth="1021.0">
+            <children>
+
+                <GridPane layoutX="59.0" layoutY="35.0" prefHeight="291.0" prefWidth="575.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="282.0"/>
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="293.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints prefHeight="96.0"/>
+                        <RowConstraints prefHeight="96.0"/>
+                        <RowConstraints prefHeight="96.0"/>
+                        <RowConstraints prefHeight="96.0"/>
+                    </rowConstraints>
+
+                    <!-- Etiquetas -->
+                    <Text fill="WHITE" text="NOMBRE"/>
+                    <Text fill="WHITE" text="VIDA" GridPane.rowIndex="1"/>
+                    <Text fill="WHITE" text="DAÑO" GridPane.rowIndex="2"/>
+                    <Text fill="WHITE" text="IMAGEN" GridPane.rowIndex="3"/>
+
+                    <!-- Campos -->
+                    <TextField fx:id="txtNombre" promptText="NOMBRE" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtVida" promptText="VIDA" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtAtaque" promptText="DAÑO" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtImagen" promptText="Ruta de imagen" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+
+                <!-- Botón CREAR -->
+                <ButtonBar layoutX="59.0" layoutY="350.0">
+                    <buttons>
+                        <Button fx:id="btnCrear"
+                                text="CREAR+" textFill="WHITE"
+                                defaultButton="true"
+                                onAction="#onCrear"/>
+                    </buttons>
+                </ButtonBar>
+
+            </children>
+        </Pane>
+    </children>
+
+</VBox>

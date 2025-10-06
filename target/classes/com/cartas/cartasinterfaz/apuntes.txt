@@ -1,0 +1,191 @@
+Controles/etiquetas comunes de JavaFX (qué son y cómo se usan)
+
+Label: texto no editable. new Label("Hola").
+
+Button: botón clicable. new Button("Guardar"), maneja eventos con setOnAction(...).
+
+TextField: una línea de texto editable. new TextField() (con setPromptText("Nombre")).
+
+PasswordField: como TextField pero oculta caracteres.
+
+TextArea: texto multilínea.
+
+CheckBox: casilla de verificación (true/false).
+
+RadioButton (+ ToggleGroup): opciones excluyentes (elige una). Añade los radio al mismo ToggleGroup.
+
+ComboBox<T>: desplegable con selección y (opcional) edición.
+
+ChoiceBox<T>: parecido a ComboBox, más simple.
+
+Spinner<Integer/Double/...>: selector con flechas de incremento.
+
+DatePicker: selector de fechas.
+
+ColorPicker: selector de color.
+
+Slider: control deslizante para valores numéricos.
+
+ProgressBar / ProgressIndicator: barras/círculos de progreso (0..1, o indeterminado).
+
+ListView<T>: lista vertical de ítems (con celdas personalizables).
+
+TableView<T>: tabla con columnas (TableColumn) y cellValueFactory.
+
+TreeView<T>: árbol jerárquico.
+
+MenuBar / Menu / MenuItem: menús superiores.
+
+ToolBar: barra de herramientas con botones, separadores, etc.
+
+Hyperlink: enlace clicable (estilo web).
+
+ImageView: muestra imágenes (new Image("ruta.png")).
+
+WebView: renderiza contenido HTML.
+
+Accordion / TitledPane: paneles plegables.
+
+TabPane / Tab: pestañas.
+
+ScrollPane: añade scroll a un contenido.
+
+SplitPane: divisor redimensionable entre paneles.
+
+Pane: contenedor “en crudo” (posición absoluta si quieres).
+
+StackPane: apila nodos centrados; útil para overlays.
+
+HBox / VBox: layouts horizontales/verticales con spacing.
+
+BorderPane: layout con zonas top/right/bottom/left/center.
+
+GridPane: layout en rejilla (filas/columnas) con add(node, col, row).
+
+FlowPane: flujo que “salta de línea” automáticamente.
+
+AnchorPane: ancla nodos a bordes (setTopAnchor(node, 0.0)).
+
+Propiedades CSS típicas en style.css (y para qué sirven)*******************************************************************************************************************
+
+Se aplican con node.setStyle("..."), con styleClass, o en un style.css cargado en la escena/raíz.
+
+-fx-text-fill: color del texto (p.ej. en Label, Button).
+-fx-text-fill: white;
+
+-fx-font-size: tamaño de fuente.
+-fx-font-size: 16px;
+
+-fx-font-family: familia tipográfica.
+-fx-font-family: "Segoe UI";
+
+-fx-font-weight: grosor (normal/bold).
+-fx-font-weight: bold;
+
+-fx-background-color: color(es) de fondo; acepta capas y gradientes.
+-fx-background-color: #6EB9FF;
+
+-fx-background-radius: esquinas redondeadas del fondo.
+-fx-background-radius: 8;
+
+-fx-background-insets: insets por capa de background.
+
+-fx-border-color: color del borde.
+-fx-border-color: #1a73e8;
+
+-fx-border-width: grosor del borde.
+-fx-border-width: 2;
+
+-fx-border-radius: esquinas del borde (para redondear junto a background).
+
+-fx-padding: relleno interno (como padding CSS).
+-fx-padding: 8 12 8 12;
+
+-fx-alignment: alineación de contenido (en contenedores tipo HBox/VBox/StackPane).
+-fx-alignment: CENTER_LEFT;
+
+-fx-spacing: espacio entre hijos (HBox/VBox/FlowPane).
+-fx-spacing: 10;
+
+-fx-hgap / -fx-vgap: huecos en GridPane.
+-fx-hgap: 8; -fx-vgap: 8;
+
+-fx-pref-width/height, -fx-min-*, -fx-max-*: tamaños preferidos/mín/máx.
+
+-fx-opacity: opacidad (0..1).
+
+-fx-cursor: cursor del ratón.
+-fx-cursor: hand;
+
+-fx-effect: efectos como sombras.
+-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0.2, 0, 4);
+
+-fx-text-alignment: alineación del texto dentro del control (CENTER/LEFT/RIGHT).
+
+-fx-wrap-text: envolver texto (true/false) en Label/Buttons largos.
+
+-fx-content-display: posición del gráfico respecto al texto (LEFT/RIGHT/TOP/BOTTOM).
+
+-fx-graphic: asigna gráfico de un Button/Label (usado con skins/temas).
+
+-fx-background-image: imagen de fondo.
+-fx-background-image: url("fondo.png");
+
+-fx-background-size, -fx-background-position, -fx-background-repeat: control de la imagen de fondo.
+
+-fx-scale-x/y, -fx-rotate: transformaciones simples.
+
+-fx-accent: color de acento para controles (afecta sliders, progress, selección).
+
+-fx-focus-color, -fx-faint-focus-color: colores de foco (tematización).
+
+Ejemplo mínimo de uso (FXML + CSS)
+
+Main.java (cargando CSS):
+
+var root = new javafx.scene.layout.VBox(12);
+root.getStyleClass().add("root");
+var scene = new javafx.scene.Scene(root, 420, 260);
+scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+stage.setScene(scene);
+stage.setTitle("Demo JavaFX");
+stage.show();
+
+
+Añadir controles:
+
+var titulo = new javafx.scene.control.Label("Demo UI");
+titulo.getStyleClass().add("titulo");
+
+var nombre = new javafx.scene.control.TextField();
+nombre.setPromptText("Tu nombre");
+
+var btn = new javafx.scene.control.Button("Aceptar");
+btn.getStyleClass().add("btn-primario");
+
+root.getChildren().addAll(titulo, nombre, btn);
+
+
+style.css (en resources):
+
+.root {
+  -fx-padding: 16;
+  -fx-background-color: linear-gradient(to bottom, #ffffff, #f6f7fb);
+}
+
+.titulo {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #333;
+}
+
+.btn-primario {
+  -fx-background-color: #1a73e8;
+  -fx-text-fill: white;
+  -fx-background-radius: 8;
+  -fx-padding: 8 14 8 14;
+  -fx-cursor: hand;
+}
+.btn-primario:hover {
+  -fx-background-color: #185abc;
+}
